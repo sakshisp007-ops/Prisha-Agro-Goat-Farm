@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Prisha Agro & Goat Farm</title>
+  <meta name="description" content="Prisha Agro & Goat Farm – Buy & Sell quality Indian goat breeds. Jamunapari, Beetal, Barbari, Sirohi, Black Bengal and more. Farm-direct prices and care details." />
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo"><img src="images\logo.jpg" alt="Prisha Agro logo" style="height: 40px; width:auto ;">
+      </div> <span>Prisha Agro & Goat Farm</span></div>
+      <nav>
+        <ul>
+          <li><a href="#register">Register</a></li>
+          <li><a href="#login">Login</a></li> 
+          <li><a href="#home">Home</a></li>
+          <li><a href="#breeds">Breeds</a></li>
+          <li><a href="#market">marketplace</a></li>
+           <li><a href="#sell">Sell</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="btn" id="openCart">Cart 🧺 <span id="cartCount" style="margin-left:6px; background:var(--chip); border:1px solid rgba(57,217,138,.3); padding:2px 8px; border-radius:999px"> </span> </button>
+      
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-wrap">
+        <div>
+          <span class="tag">🌿 Farm-direct • 🧬 Pure Breeds • 🩺 Health Checked</span>
+          <h1>Premium Indian Goats for Breeding, Dairy & Meat — Buy & Sell with Confidence</h1>
+          <p class="muted">Discover top Indian breeds like Jamunapari, Beetal, Barbari, Sirohi, Black Bengal, Osmanabadi and more. Transparent pricing, care info, and easy inquiries via WhatsApp or phone.</p>
+          <div class="cta">
+            <a class="btn primary" href="#market">Browse Goats</a>
+            <a class="btn" href="#sell">Sell Your Goat</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><b id="statTotal"></b><div class="muted">Listed Goats</div></div>
+            <div class="stat"><b>20+ Breeds</b><div class="muted">Pan‑India</div></div>
+            <div class="stat"><b>₹₹ Transparent</b><div class="muted">Fair Pricing</div></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3 style="margin:0 0 6px">Quick Search</h3>
+          <div class="controls">
+            <input class="input" id="q" placeholder="Search breed, use, region… (e.g., Beetal, dairy)" />
+            <select id="breedName">
+              <option value="">Any Breed</option>
+            </select>
+            <select id="use">
+              <option value="">Any Use</option>
+              <option value="Breeding">Breeding</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Meat">Meat</option>
+            </select>
+            <select id="region">
+              <option value="">Any Region</option>
+            </select>
+            
+            <div class="price-range">
+              <label>Max Price:</label>
+              <input type="range" id="maxPrice" min="3000" max="80000" step="1000" value="80000" />
+              <span id="maxPriceLabel">₹80,000</span>
+            </div>
+            <button class="btn" id="applyFilters">Apply Filters</button>
+            <button class="btn" id="clearFilters" style="background:var(--muted); color:var(--bg)">Clear All</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Login Section -->
+<section id="login">
+  <h2>Login</h2>
+  <form class="grid" id="loginForm" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div>
+      <label>Email / Phone</label>
+      <input type="text" name="login_identifier" required placeholder="Enter email or phone" autocomplete="off" autocorrect="off">
+    </div>
+    <div>
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="Enter password" autocomplete="new-password">
+    </div>
+    <div class="full">
+      <button class="btn primary" type="submit">Login</button>
+    </div>
+  </form>
+</section>
+
+<!-- Registration Section -->
+<section id="register">
+  <h2>Register</h2>
+ <form class="registration-form" id="registerForm" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div style="position:absolute; left:-9999px; top:-9999px; height:0; overflow:hidden">
+      <input type="text" autocomplete="username">
+      <input type="password" autocomplete="current-password">
+    </div>
+    <div class="form-field">
+      <label>Full Name</label>
+      <input type="text" name="name" required placeholder="Your name" autocomplete="off" autocorrect="off">
+    </div>
+    <div class="form-field">
+      <label>Email</label>
+      <input type="email" name="email" required placeholder="you@example.com" autocomplete="off">
+    </div>
+    <div class="form-field">
+      <label>Password</label>
+      <div style="display:flex; gap:8px; align-items:center">
+        <input type="password" id="registerPassword" name="password" required placeholder="Create password" autocomplete="new-password">
+        <button type="button" class="btn" id="toggleRegPw" style="padding:6px 10px">Show</button>
+      </div>
+    </div>
+    <div class="form-field">
+      <button class="btn primary" type="submit">Register</button>
+    </div>
+  </form>
+</section>
+                                        <!-- Breeds (catalog) -->
+    <section id="breeds">
+      <h2>Popular Indian Goat Breeds</h2>
+      <p class="lead">Indicative prices vary by age, weight, lineage and market conditions. Update as needed for your farm.</p>
+      <div class="grid" id="breedGrid"></div>
+    </section>
+    <!-- Marketplace (same cards: special view) -->
+    <section id="market">
+      <h2>Marketplace - Available Goats</h2>
+      <p class="lead">Add to cart and pay online securely or submit an inquiry. We arrange farm visit & verification.</p>
+      <div class="grid" id="marketGrid"></div>
+    </section>
+
+   
+    <!-- Sell Form -->
+    <section id="sell">
+      <h2>Sell Your Goat</h2>
+      <p class="lead">List your goat for free. We’ll review and contact you. Photos optional (preview only, stored locally).</p>
+      <form class="grid" id="sellForm">
+        <div>
+          <label>Owner Name</label>
+          <input required name="owner" placeholder="Your name">
+        </div>
+        <div>
+          <label>Phone (WhatsApp)</label>
+          <input required name="phone" placeholder="10‑digit mobile">
+        </div>
+        <div>
+          <label>Location</label>
+          <input required name="location" placeholder="City, State">
+        </div>
+        <div>
+          <label>Breed</label>
+          <select name="breed" id="sellBreed"></select>
+        </div>
+        <div>
+          <label>Age (months)</label>
+          <input required type="number" name="age" min="1" max="120" value="12">
+        </div>
+        <div>
+          <label>Weight (kg)</label>
+          <input required type="number" name="weight" min="5" max="150" value="25">
+        </div>
+        <div>
+          <label>Asking Price (₹)</label>
+          <input required type="number" name="price" min="1000" step="500" value="10000">
+        </div>
+        <div>
+          <label>Use/Category</label>
+          <select name="use">
+            <option>Breeding</option>
+            <option>Dairy</option>
+            <option>Meat</option>
+          </select>
+        </div>
+        <div class="full">
+          <label>Health & Notes</label>
+          <textarea name="notes" placeholder="Vaccination, deworming, pedigree, temperament…"></textarea>
+        </div>
+        <div class="full">
+          <label>Photos (optional)</label>
+          <input type="file" name="photos" accept="image/*" multiple>
+          <div id="photoPreview" style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap"></div>
+        </div>
+        <div class="full" style="display:flex; gap:10px">
+          <button class="btn primary" type="submit">Submit Listing</button>
+          <button class="btn" type="reset">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="about">
+      <h2>About Prisha Agro & Goat Farm</h2>
+      <p class="lead">We’re a farmer‑first marketplace based in India, connecting quality goat breeders and buyers. 
+        </p>
+        <p>
+        All listings are community‑verified. We promote best practices in nutrition, housing, and healthcare.</p>
+        <p>Design well-ventilated, dry, and predator-proof shelters with proper drainage to protect goats from harsh weather and maintain hygiene. </p>
+       <p> Install strong fencing to contain the goats and prevent predators from entering the farm. </p>
+       <p>Regularly clean and disinfect sheds, food, and water troughs to prevent disease. </p>
+       <p> Administer periodic vaccinations against common diseases like goatpox, FMD, and PPR to protect your flock..</p>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form class="grid" id="contactForm">
+        <div>
+          <label>Your Name</label>
+          <input name="name" required placeholder="Full name">
+        </div>
+        <div>
+          <label>WhatsApp Number</label>
+          <input name="phone" type="tel" required placeholder="10‑digit WhatsApp number" pattern="^[0-9]{10}$" inputmode="numeric">
+        </div>
+        <div class="full">
+          <label>Message</label>
+          <textarea name="message" required placeholder="Tell us what you’re looking for"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn primary" type="submit">Send WhatsApp</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;
+       justify-content:space-between;
+        gap:12px; 
+        flex-wrap:wrap">
+        <div>© <span id="year"></span> Prisha Agro & Goat Farm • All rights reserved</div>
+        <div>WhatsApp: <a href="#" id="waLink">+91 8452905005</a> • Email: <a href="mailto:hello@prishaagro.example">hello@prishaagro.example</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Details Modal -->
+  <dialog id="detailsModal">
+    <div class="modal-head">
+      <strong id="modalTitle">Breed Details</strong>
+      <button class="btn" id="closeModal" style="background:var(--danger); color:white; border:none; padding:8px 12px; font-size:14px; font-weight:bold; cursor:pointer; border-radius:6px">Close ✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </dialog>
+
+  <!-- Cart Backdrop -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <header style="background:linear-gradient(135deg, var(--card), #0a1a15); border-bottom:2px solid var(--accent); box-shadow:0 2px 8px rgba(0,0,0,0.3)">
+      <div class="container" style="display:flex; align-items:center; justify-content:space-between; padding:16px 18px">
+        <div style="display:flex; align-items:center; gap:12px">
+          <div style="width:8px; height:8px; background:var(--accent); border-radius:50%; animation:pulse 2s infinite"></div>
+          <strong style="font-size:18px; color:var(--text)">Inquiry Cart <span id="cartCountHeader" style="color:var(--accent)">(0)</span></strong>
+        </div>
+        <button class="btn" id="closeCart" style="background:var(--danger); color:white; border:none; padding:10px 14px; font-size:18px; font-weight:bold; cursor:pointer; border-radius:8px; min-width:40px; height:40px; display:flex; align-items:center; justify-content:center; transition:all 0.2s ease; box-shadow:0 2px 4px rgba(0,0,0,0.2)">✕</button>
+      </div>
+    </header>
+    <div id="cartItems"></div>
+      <div style="padding:14px; border-top:1px solid rgba(57,217,138,.2); margin-top:auto">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px">
+        <b>Total</b>
+        <b id="cartTotal">₹0</b>
+      </div>
+      <form id="checkoutForm" class="grid">
+        <div class="full"><label>Your Name</label><input name="name" required placeholder="Full name"></div>
+        <div><label>Phone (WhatsApp)</label><input name="phone" required placeholder="10‑digit"></div>
+        <div><label>Email</label><input name="email" type="email" placeholder="your@email.com"></div>
+        <div><label>City</label><input name="city" required placeholder="City"></div>
+        <div><label>State</label><input name="state" required placeholder="State"></div>
+        <div class="full" style="display:flex; gap:10px">
+          <button class="btn primary" type="submit" id="checkoutBtn">Pay Online</button>
+          <button class="btn" type="button" id="whatsappInquiryBtn">WhatsApp Inquiry</button>
+        </div>
+      </form>
+      <p class="muted" style="font-size:12px">Pay securely online or send inquiry via WhatsApp. Our team will confirm availability, health records and logistics.</p>
+    </div>
+  </aside>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    // Global farm WhatsApp number (international format). Update this ONCE.
+    const FARM_WHATSAPP = '+918452905005';
+   const API_BASE = window.location.origin + "/PrishaAgro";
+    // --- Data (edit prices & details as needed) ---
+    const BREEDS = [
+      {
+        id:'jamunapari', name:'Jamunapari',  uses:['Breeding','Dairy','Meat'],
+        priceRange:[15000, 60000], weight:'Male 65–90 kg, Female 45–60 kg', milk:'2–3 L/day (peak)',
+        traits:['High milk yield','Long pendulous ears','Good growth'],
+        desc:'Large, dual‑purpose breed from Uttar Pradesh (Chakarnagar). Popular for dairy and breeding.',
+        images:'images/jam.jpg', region:'Uttar Pradesh'
+        
+      },
+      {
+        id:'beetal', name:'Beetal',  uses:['Breeding','Dairy','Meat'],
+        priceRange:[12000, 45000], weight:'Male 55–80 kg, Female 35–45 kg', milk:'1.5–2.5 L/day',
+        traits:['Good mothering','Docile','Fast growth'],
+        desc:'Punjab origin. Close to Jamunapari with strong dairy traits and adaptability.',
+        images:'images/beetal.jpg', region:'Punjab'
+      },
+      {
+        id:'barbari', name:'Barbari',  uses:['Breeding','Meat'],
+        priceRange:[6000, 25000], weight:'Male 30–40 kg, Female 25–35 kg', milk:'0.5–1 L/day',
+        traits:['Early maturity','Compact','Prolific'],
+        desc:'From Uttar Pradesh & Haryana. Suited for stall‑feeding and smallholders.',
+        images:'images/bar.jpg', region:'Uttar Pradesh & Haryana'
+      },
+      {
+        id:'sirohi', name:'Sirohi',  uses:['Breeding','Meat'],
+        priceRange:[8000, 30000], weight:'Male 35–55 kg, Female 25–40 kg', milk:'~0.5–1 L/day',
+        traits:['Hardy','Heat tolerant','Good FCR'],
+        desc:'Rajasthan origin. Popular meat breed, thrives in arid climate.',
+        images:'images/sirohi.jpg', region:'Rajasthan'
+      },
+      {
+        id:'blackbengal', name:'Black Bengal',  uses:['Breeding','Meat'],
+        priceRange:[5000, 22000], weight:'Male 25–35 kg, Female 20–25 kg', milk:'Low',
+        traits:['Excellent meat quality','Prolific','Low input'],
+        desc:'From West Bengal & NE India. Known for superior meat & skin quality.',
+        images:'images/black.jpg', region:'West Bengal & NE India'
+
+      }
+
+      
+    ];
+
+    // Fallback images using emoji; you can replace with real image URLs
+    function BreedCard(b){
+      const [low, high] = b.priceRange;
+      const useChips = b.uses.map(u=>`<span class="chip">${u}</span>`).join('');
+      const traitChips = b.traits.slice(0,3).map(t=>`<span class="chip">${t}</span>`).join('');
+      return `
+        <article class="card">
+          <div class="thumb" >
+            <img src="${b.images}" alt:"${b.name}" style="width:80%; height:160px; object-fit:flex; border-radius:8px;"></div>
+          <div class="content">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
+              <span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:11px">${b.region}</span>
+              <h3 style="margin:0">${b.name}</h3>
+            </div>
+            <p class="muted" style="margin:6px 0">${b.desc}</p>
+            <div class="chips">${useChips}${traitChips}</div>
+            <div class="price">₹${low.toLocaleString()} – ₹${high.toLocaleString()}</div>
+            <div class="muted" style="font-size:12px; margin-top:6px">Weight: ${b.weight} • Milk: ${b.milk}</div>
+          </div>
+          <div class="actions">
+            <button class="btn" data-action="details" data-id="${b.id}">Details</button>
+            <button class="btn primary" data-action="add" data-id="${b.id}">Add to Cart</button>
+          </div>
+        </article>`;
+    }
+
+    // State
+    const state = {
+      cart: JSON.parse(localStorage.getItem('cart')||'[]'),
+      maxPrice: 80000,
+      goats: [], // Goats loaded from API
+    };
+
+    const el = sel => document.querySelector(sel);
+    const grid = el('#breedGrid');
+    const marketGrid = el('#marketGrid');
+    const cartDrawer = el('#cartDrawer');
+
+    function renderBreeds(list){
+      const cards = list.map(BreedCard).join('');
+      grid.innerHTML = cards;
+      marketGrid.innerHTML = cards;
+      document.querySelectorAll('[data-action="details"]').forEach(btn=>btn.addEventListener('click', openDetails));
+      document.querySelectorAll('[data-action="add"]').forEach(btn=>btn.addEventListener('click', addToCart));
+      el('#statTotal').textContent = list.length;
+    }
+
+    function openDetails(e){
+      const id = e.currentTarget.dataset.id;
+      const b = BREEDS.find(x=>x.id===id);
+      const html = `
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:14px">
+          <div style="background:linear-gradient(120deg,#164739,#123027); border-radius:14px; height:220px;">
+          <img src="${b.images}" alt:"${b.name}" style="width:100%; height:160px; object-fit:cover; border-radius:8px;"></div>
+          <div>
+            <img src="${b.images}" alt="${b.name}" style="width:100%"; border-radius:12px;>
+            <div style="display:flex; align-items:center; gap:8px; margin:8px 0 4px">
+              <span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:11px">${b.region}</span>
+              <h3 style="margin:0">${b.name}</h3>
+            </div>
+            <p class="muted">${b.desc}</p>
+            <div class="chips" style="margin:6px 0">${b.uses.map(u=>`<span class='chip'>${u}</span>`).join('')}</div>
+            <ul style="margin:6px 0 0; padding-left:18px; color:var(--text-dim)">
+              <li><b>Region:</b> ${b.region}</li>
+              <li><b>Weight:</b> ${b.weight}</li>
+              <li><b>Milk:</b> ${b.milk}</li>
+              <li><b>Traits:</b> ${b.traits.join(', ')}</li>
+              <li><b>Indicative Price:</b> ₹${b.priceRange[0].toLocaleString()} – ₹${b.priceRange[1].toLocaleString()}</li>
+            </ul>
+            <div class="actions" style="padding:0; margin-top:10px">
+              <button class="btn" data-action="add" data-id="${b.id}">Add to Cart</button>
+              <a class="btn" href="#contact">Ask a Question</a>
+            </div>
+          </div>
+        </div>`;
+      el('#modalTitle').textContent = b.name + ' — Details';
+      el('#modalBody').innerHTML = html;
+      el('#detailsModal').showModal();
+      el('#modalBody').querySelector('[data-action="add"]').addEventListener('click', addToCart);
+    }
+
+    el('#closeModal').addEventListener('click', ()=> el('#detailsModal').close());
+
+    function addToCart(e){
+      console.log('Adding to cart...', e.currentTarget.dataset.id);
+      const id = e.currentTarget.dataset.id;
+      const b = BREEDS.find(x=>x.id===id);
+      if (!b) {
+        console.error('Breed not found:', id);
+        return;
+      }
+      const entry = {
+        id: b.id,
+        name: b.name,
+        price: Math.round((b.priceRange[0] + b.priceRange[1]) / 2),
+      };
+      state.cart.push(entry);
+      localStorage.setItem('cart', JSON.stringify(state.cart));
+      updateCartUI();
+      console.log('Cart updated:', state.cart);
+      // subtle feedback
+      const originalText = e.currentTarget.textContent;
+      e.currentTarget.textContent = 'Added ✓';
+      e.currentTarget.style.background = 'var(--ok)';
+      e.currentTarget.style.color = 'white';
+      setTimeout(()=> {
+        e.currentTarget.textContent = originalText;
+        e.currentTarget.style.background = '';
+        e.currentTarget.style.color = '';
+      }, 1500);
+    }
+
+    // Reset all "Add to Cart" buttons to original state
+    function resetAddToCartButtons(){
+      document.querySelectorAll('[data-action="add"]').forEach(btn => {
+        btn.textContent = 'Add to Cart';
+        btn.style.background = '';
+        btn.style.color = '';
+      });
+    }
+
+    function updateCartUI(){
+      el('#cartCount').textContent = state.cart.length;
+      el('#cartCountHeader').textContent = `(${state.cart.length})`;
+      const items = state.cart.map((it,idx)=>{
+        const breed = BREEDS.find(b => b.id === it.id);
+        return `
+        <div class="item">
+          <div style="width:44px; height:44px; border-radius:10px; background:#123027; display:grid; place-items:center">🐐</div>
+          <div style="flex:1">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px">
+              <span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:10px; padding:2px 6px">${breed?.region || 'Unknown'}</span>
+              <b>${it.name}</b>
+            </div>
+            <div class="muted" style="font-size:12px">Ref: ${it.id}</div>
+          </div>
+          <div><b>₹${it.price.toLocaleString()}</b></div>
+          <button class="btn" data-rm="${idx}" style="background:var(--danger); color:white; border:none; padding:6px 10px">Remove</button>
+        </div>`;
+      }).join('');
+      el('#cartItems').innerHTML = items || '<div style="padding:14px" class="muted">Cart is empty.</div>';
+      el('#cartTotal').textContent = '₹' + state.cart.reduce((s,x)=>s+x.price,0).toLocaleString();
+      document.querySelectorAll('[data-rm]').forEach(btn=>btn.addEventListener('click', (e)=>{
+        const i = +e.currentTarget.dataset.rm; 
+        state.cart.splice(i,1); 
+        localStorage.setItem('cart', JSON.stringify(state.cart)); 
+        updateCartUI();
+        resetAddToCartButtons(); // Reset button states when item is removed
+      }));
+    }
+
+    // Populate filter dropdowns
+    function populateFilters(){
+      const breedSelect = el('#breedName');
+      const regionSelect = el('#region');
+      
+      // Get unique breeds and regions
+      const breeds = [...new Set(BREEDS.map(b => b.name))].sort();
+      const regions = [...new Set(BREEDS.map(b => b.region))].sort();
+      
+      // Populate breed dropdown
+      breeds.forEach(breed => {
+        const option = document.createElement('option');
+        option.value = breed;
+        option.textContent = breed;
+        breedSelect.appendChild(option);
+      });
+      
+      // Populate region dropdown
+      regions.forEach(region => {
+        const option = document.createElement('option');
+        option.value = region;
+        option.textContent = region;
+        regionSelect.appendChild(option);
+      });
+    }
+
+    // Filters
+    function applyFilters(){
+      const q = el('#q').value.trim().toLowerCase();
+      const breedName = el('#breedName').value;
+      const use = el('#use').value;
+      const region = el('#region').value;
+      const maxPrice = +el('#maxPrice').value;
+      
+      console.log('Applying filters:', { q, breedName, use, region, maxPrice });
+      
+      const filtered = BREEDS.filter(b=>{
+        const inText = !q || [b.name,b.desc,b.region,b.uses.join(' ')].join(' ').toLowerCase().includes(q);
+        const inBreed = !breedName || b.name === breedName;
+        const inUse = !use || b.uses.includes(use);
+        const inRegion = !region || b.region === region;
+        const inPrice = b.priceRange[0] <= maxPrice;
+        
+        console.log(`${b.name}:`, { inText, inBreed, inUse, inRegion, inPrice });
+        return inText && inBreed && inUse && inRegion && inPrice;
+      });
+      
+      console.log('Filtered results:', filtered.length);
+      renderBreeds(filtered);
+    }
+    
+    // Clear all filters
+    function clearFilters(){
+      el('#q').value = '';
+      el('#breedName').value = '';
+      el('#use').value = '';
+      el('#region').value = '';
+      el('#maxPrice').value = '80000';
+      el('#maxPriceLabel').textContent = '₹80,000';
+      renderBreeds(BREEDS);
+    }
+
+    el('#applyFilters').addEventListener('click', applyFilters);
+    el('#clearFilters').addEventListener('click', clearFilters);
+    el('#maxPrice').addEventListener('input', (e)=>{
+      el('#maxPriceLabel').textContent = '₹' + (+e.target.value).toLocaleString();
+    });
+
+    // Cart drawer
+    const cartBackdrop = el('#cartBackdrop');
+    
+    function openCart(){
+      console.log('Opening cart...');
+      cartDrawer.classList.add('open');
+      cartBackdrop.classList.add('show');
+      document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    }
+    
+    function closeCart(){
+      console.log('Closing cart...');
+      // If cart has items, show confirmation
+      if (state.cart.length > 0) {
+        if (!confirm('You have items in your cart. Are you sure you want to close?')) {
+          return;
+        }
+      }
+      cartDrawer.classList.remove('open');
+      cartBackdrop.classList.remove('show');
+      document.body.style.overflow = ''; // Restore scrolling
+    }
+    
+    el('#openCart').addEventListener('click', () => {
+  const user = JSON.parse(localStorage.getItem('user'));
+
+  if (!user) {
+    alert("Please login to continue 🛑");
+    window.location.hash = "#login";
+    return;
+  }
+
+  openCart();
+});
+    el('#closeCart').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+    
+    // Close cart with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cartDrawer.classList.contains('open')) {
+        closeCart();
+      }
+    });
+
+    // Sell form handling
+    const sellBreed = el('#sellBreed');
+    BREEDS.forEach(b=>{
+      const o = document.createElement('option'); o.value = b.name; o.textContent = b.name; sellBreed.appendChild(o);
+    });
+
+    el('#sellForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const listing = { id: 'user-' + Date.now(), ...data };
+      // Save locally
+      const myListings = JSON.parse(localStorage.getItem('listings')||'[]');
+      myListings.push(listing);
+      localStorage.setItem('listings', JSON.stringify(myListings));
+      alert('Thanks! Your listing has been saved locally and sent for review via WhatsApp/email.');
+      // WhatsApp message draft
+      const text = encodeURIComponent(`New Goat Listing\n\nOwner: ${data.owner}\nPhone: ${data.phone}\nLocation: ${data.location}\nBreed: ${data.breed}\nAge: ${data.age} months\nWeight: ${data.weight} kg\nPrice: ₹${Number(data.price).toLocaleString()}\nUse: ${data.use}\nNotes: ${data.notes || '-'}\nRef: ${listing.id}`);
+      window.open(`https://wa.me/${FARM_WHATSAPP.replace(/[^\d]/g,'')}?text=${text}`, '_blank');
+      e.target.reset(); el('#photoPreview').innerHTML='';
+    });
+
+    // Photo preview
+    document.querySelector('input[name="photos"]').addEventListener('change', (e)=>{
+      const wrap = el('#photoPreview'); wrap.innerHTML='';
+      [...e.target.files].slice(0,6).forEach(f=>{
+        const img = document.createElement('img');
+        img.style.width='90px'; img.style.height='70px'; img.style.objectFit='cover'; img.style.borderRadius='8px'; img.alt=f.name;
+        img.src = URL.createObjectURL(f);
+        wrap.appendChild(img);
+      });
+    });
+
+    // Success popup function
+    function showSuccessPopup(title, message) {
+      // Create popup overlay
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        animation: fadeIn 0.3s ease;
+      `;
+      
+      // Create popup content
+      const popup = document.createElement('div');
+      popup.style.cssText = `
+        background: var(--card);
+        border: 2px solid var(--accent);
+        border-radius: 16px;
+        padding: 30px;
+        max-width: 400px;
+        text-align: center;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        animation: slideIn 0.3s ease;
+      `;
+      
+      popup.innerHTML = `
+        <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
+        <h3 style="color: var(--accent); margin: 0 0 12px; font-size: 24px;">${title}</h3>
+        <p style="color: var(--text-dim); margin: 0 0 20px; line-height: 1.5;">${message}</p>
+        <button onclick="this.closest('.popup-overlay').remove()" style="
+          background: var(--accent);
+          color: var(--bg);
+          border: none;
+          padding: 12px 24px;
+          border-radius: 8px;
+          font-weight: 600;
+          cursor: pointer;
+          font-size: 16px;
+        ">Continue</button>
+      `;
+      
+      overlay.className = 'popup-overlay';
+      overlay.appendChild(popup);
+      document.body.appendChild(overlay);
+      
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        if (overlay.parentNode) {
+          overlay.remove();
+        }
+      }, 5000);
+    }
+
+    // Registration form handling → go to Home
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(e.target);
+
+  try {
+    const response = await fetch('http://localhost/PrishaAgro/register.php', {
+      method: 'POST',
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      alert("Registration successful ✅");
+
+      localStorage.setItem('user', JSON.stringify(result.data.user));
+
+      window.location.hash = '#home';
+      e.target.reset();
+    } else {
+      alert(result.message);
+    }
+
+  } catch (error) {
+    console.error(error);
+    alert("Error connecting to server");
+  }
+});
+
+    // Login form handling → go to Home
+   // const loginForm = document.getElementById('loginForm');
+    //if (loginForm) {
+     // loginForm.addEventListener('submit', (e) => {
+       // e.preventDefault();
+       // window.location.hash = '#home';
+        //document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' });
+      //});
+    //}
+
+    // Register password show/hide
+    const togglePw = document.getElementById('toggleRegPw');
+    const regPw = document.getElementById('registerPassword');
+    if (togglePw && regPw) {
+      togglePw.addEventListener('click', () => {
+        const isHidden = regPw.type === 'password';
+        regPw.type = isHidden ? 'text' : 'password';
+        togglePw.textContent = isHidden ? 'Hide' : 'Show';
+      });
+    }
+
+    // Checkout → Online Payment
+    el('#checkoutForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+
+  // 🔴 LOGIN CHECK
+  const user = JSON.parse(localStorage.getItem('user'));
+  if (!user) {
+    alert("Please login before placing order 🛑");
+    window.location.hash = "#login";
+    return;
+  }
+
+  if(!state.cart.length){ 
+    alert('Your cart is empty.'); 
+    return; 
+  }
+
+  const info = Object.fromEntries(new FormData(e.target).entries());
+  const total = state.cart.reduce((s,x)=>s+x.price,0);
+  const firstGoatId = state.cart[0]?.goatId || 1;
+
+  try {
+    // 🔹 STEP 1: Create Razorpay Order
+    const response = await fetch(`${API_BASE}/api/payments/create-order`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        amount: total,
+        goat_id: firstGoatId,
+        customer_name: info.name,
+        customer_phone: info.phone,
+        customer_email: info.email || ''
+      })
+    });
+
+    const orderData = await response.json();
+
+    if (!response.ok) {
+      throw new Error(orderData.error || 'Failed to create payment order');
+    }
+
+    // 🔹 STEP 2: Razorpay Checkout
+    const options = {
+      key: orderData.key,
+      amount: orderData.amount,
+      currency: orderData.currency,
+      name: 'Prisha Agro & Goat Farm',
+      description: `Payment for ${state.cart.length} goat(s)`,
+      order_id: orderData.razorpay_order_id,
+
+      handler: async function(response) {
+        try {
+          // 🔹 STEP 3: Verify Payment
+          const verifyResponse = await fetch(`${API_BASE}/api/payments/verify`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+              order_id: orderData.order_id
+            })
+          });
+
+          const verifyResult = await verifyResponse.json();
+
+          if (verifyResponse.ok && verifyResult.success) {
+
+            // 🔥 STEP 4: SAVE ORDER IN DATABASE
+            await fetch(`${API_BASE}/checkout.php`, {
+              method: 'POST',
+              credentials: 'include', // 🔥 VERY IMPORTANT
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...info,
+                cart: JSON.stringify(state.cart),
+                total: total,
+                payment_id: response.razorpay_payment_id
+              })
+            });
+
+            alert('Payment successful! Order saved.');
+
+            state.cart = [];
+            localStorage.setItem('cart', JSON.stringify(state.cart));
+            updateCartUI();
+            closeCart();
+
+          } else {
+            alert('Payment verification failed.');
+          }
+
+        } catch (error) {
+          console.error(error);
+          alert('Error saving order.');
+        }
+      },
+
+      prefill: {
+        name: info.name,
+        contact: info.phone,
+        email: info.email || ''
+      },
+
+      theme: {
+        color: '#39d98a'
+      }
+    };
+
+    const razorpay = new Razorpay(options);
+    razorpay.open();
+
+  } catch (error) {
+    console.error(error);
+    alert('Payment initialization failed.');
+  }
+});
+
+    // WhatsApp Inquiry button
+    el('#whatsappInquiryBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      if(!state.cart.length){ alert('Your cart is empty.'); return; }
+      const form = el('#checkoutForm');
+      const info = Object.fromEntries(new FormData(form).entries());
+      const lines = state.cart.map((it,i)=> `${i+1}. ${it.name} — ₹${it.price.toLocaleString()} (Ref: ${it.id})`).join('\n');
+      const total = state.cart.reduce((s,x)=>s+x.price,0);
+      const text = encodeURIComponent(`Goat Inquiry\n\nName: ${info.name}\nPhone: ${info.phone}\nCity: ${info.city}\nState: ${info.state}\n\nItems:\n${lines}\n\nTotal (indicative): ₹${total.toLocaleString()}\n\nPlease confirm availability, health records and delivery.`);
+      window.open(`https://wa.me/${FARM_WHATSAPP.replace(/[^\d]/g,'')}?text=${text}`, '_blank');
+    });
+
+    // Contact → WhatsApp
+    el('#contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const userNumber = (data.phone || '').replace(/[^0-9]/g,'');
+      const text = encodeURIComponent(`Contact Inquiry\n\nName: ${data.name}\nWhatsApp: ${userNumber}\n\nMessage:\n${data.message}`);
+      window.open(`https://wa.me/${FARM_WHATSAPP.replace(/[^0-9]/g,'')}?text=${text}`, '_blank');
+    });
+
+    // Load goats from API
+    async function loadGoatsFromAPI() {
+      try {
+        const response = await fetch(`${API_BASE}/api/goats.php`)
+        const goats = await response.json();
+        state.goats = goats;
+        
+        // Render goats in marketplace
+        renderMarketplaceGoats(goats);
+        
+        // Update stats
+        el('#statTotal').textContent = goats.length;
+      } catch (error) {
+        console.error('Error loading goats:', error);
+        // Fallback to static breeds if API fails
+        renderBreeds(BREEDS);
+      }
+    }
+
+    // Render marketplace goats
+    function renderMarketplaceGoats(goats) {
+      if (goats.length === 0) {
+        marketGrid.innerHTML = '<div class="full" style="text-align:center; padding:40px; color:var(--text-dim)">No goats available at the moment.</div>';
+        return;
+      }
+
+      const cards = goats.map(goat => {
+        const imageUrl = goat.image_url || 'images/jam.jpg';
+        return `
+          <article class="card">
+            <div class="thumb">
+              <img src="${imageUrl}" alt="${goat.breed}" style="width:100%; height:100%; object-fit:cover;">
+            </div>
+            <div class="content">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px">
+                <span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:11px">${goat.region || 'N/A'}</span>
+                <h3 style="margin:0">${goat.breed}</h3>
+              </div>
+              ${goat.name ? `<p class="muted" style="margin:4px 0; font-size:14px"><strong>Name:</strong> ${goat.name}</p>` : ''}
+              <p class="muted" style="margin:6px 0">${goat.description || 'Premium quality goat'}</p>
+              <div class="chips">
+                <span class="chip">${goat.use_category || 'Breeding'}</span>
+                <span class="chip">Age: ${goat.age} months</span>
+                <span class="chip">Weight: ${goat.weight} kg</span>
+              </div>
+              <div class="price">₹${Number(goat.price).toLocaleString()}</div>
+              ${goat.health_notes ? `<div class="muted" style="font-size:12px; margin-top:6px">${goat.health_notes.substring(0, 50)}...</div>` : ''}
+            </div>
+            <div class="actions">
+              <button class="btn" data-action="details" data-goat-id="${goat.id}">Details</button>
+              <button class="btn primary" data-action="add" data-goat-id="${goat.id}" data-goat-name="${goat.breed}" data-goat-price="${goat.price}">Add to Cart</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      marketGrid.innerHTML = cards;
+      
+      // Add event listeners
+      marketGrid.querySelectorAll('[data-action="details"]').forEach(btn => {
+        btn.addEventListener('click', (e) => openGoatDetails(e, goats));
+      });
+      marketGrid.querySelectorAll('[data-action="add"]').forEach(btn => {
+        btn.addEventListener('click', addGoatToCart);
+      });
+    }
+
+    // Open goat details
+    function openGoatDetails(e, goats) {
+      const goatId = parseInt(e.currentTarget.dataset.goatId);
+      const goat = goats.find(g => g.id === goatId);
+      if (!goat) return;
+
+      const imageUrl = goat.image_url || 'images/jam.jpg';
+      const html = `
+        <div style="display:grid; grid-template-columns: 1fr 1.2fr; gap:14px">
+          <div style="background:linear-gradient(120deg,#164739,#123027); border-radius:14px; height:220px; display:grid; place-items:center;">
+            <img src="${imageUrl}" alt="${goat.breed}" style="width:100%; height:100%; object-fit:cover; border-radius:14px;">
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; margin:8px 0 4px">
+              <span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:11px">${goat.region || 'N/A'}</span>
+              <h3 style="margin:0">${goat.breed}</h3>
+            </div>
+            ${goat.name ? `<p><strong>Name:</strong> ${goat.name}</p>` : ''}
+            <p class="muted">${goat.description || 'Premium quality goat'}</p>
+            <div class="chips" style="margin:6px 0">${goat.use_category ? `<span class='chip'>${goat.use_category}</span>` : ''}</div>
+            <ul style="margin:6px 0 0; padding-left:18px; color:var(--text-dim)">
+              <li><b>Age:</b> ${goat.age} months</li>
+              <li><b>Weight:</b> ${goat.weight} kg</li>
+              <li><b>Price:</b> ₹${Number(goat.price).toLocaleString()}</li>
+              ${goat.region ? `<li><b>Region:</b> ${goat.region}</li>` : ''}
+              ${goat.health_notes ? `<li><b>Health Notes:</b> ${goat.health_notes}</li>` : ''}
+            </ul>
+            <div class="actions" style="padding:0; margin-top:10px">
+              <button class="btn primary" data-action="add" data-goat-id="${goat.id}" data-goat-name="${goat.breed}" data-goat-price="${goat.price}">Add to Cart</button>
+              <a class="btn" href="#contact">Ask a Question</a>
+            </div>
+          </div>
+        </div>
+      `;
+      el('#modalTitle').textContent = goat.breed + ' — Details';
+      el('#modalBody').innerHTML = html;
+      el('#detailsModal').showModal();
+      el('#modalBody').querySelector('[data-action="add"]').addEventListener('click', addGoatToCart);
+    }
+
+    // Add goat to cart (from API)
+    function addGoatToCart(e) {
+      const goatId = e.currentTarget.dataset.goatId;
+      const goatName = e.currentTarget.dataset.goatName;
+      const goatPrice = parseFloat(e.currentTarget.dataset.goatPrice);
+
+      const entry = {
+        id: `goat-${goatId}`,
+        goatId: goatId,
+        name: goatName,
+        price: goatPrice,
+      };
+
+      state.cart.push(entry);
+      localStorage.setItem('cart', JSON.stringify(state.cart));
+      updateCartUI();
+
+      const originalText = e.currentTarget.textContent;
+      e.currentTarget.textContent = 'Added ✓';
+      e.currentTarget.style.background = 'var(--ok)';
+      e.currentTarget.style.color = 'white';
+      setTimeout(() => {
+        e.currentTarget.textContent = originalText;
+        e.currentTarget.style.background = '';
+        e.currentTarget.style.color = '';
+      }, 1500);
+    }
+
+    // Update cart UI to handle both breed and goat items
+    function updateCartUI(){
+      el('#cartCount').textContent = state.cart.length;
+      el('#cartCountHeader').textContent = `(${state.cart.length})`;
+      const items = state.cart.map((it,idx)=>{
+        const isGoat = it.goatId !== undefined;
+        const breed = isGoat ? null : BREEDS.find(b => b.id === it.id);
+        return `
+        <div class="item">
+          <div style="width:44px; height:44px; border-radius:10px; background:#123027; display:grid; place-items:center">🐐</div>
+          <div style="flex:1">
+            <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px">
+              ${breed ? `<span class="chip" style="background:var(--accent); color:var(--bg); font-weight:600; font-size:10px; padding:2px 6px">${breed.region || 'Unknown'}</span>` : ''}
+              <b>${it.name}</b>
+            </div>
+            <div class="muted" style="font-size:12px">Ref: ${it.id}</div>
+          </div>
+          <div><b>₹${it.price.toLocaleString()}</b></div>
+          <button class="btn" data-rm="${idx}" style="background:var(--danger); color:white; border:none; padding:6px 10px">Remove</button>
+        </div>`;
+      }).join('');
+      el('#cartItems').innerHTML = items || '<div style="padding:14px" class="muted">Cart is empty.</div>';
+      el('#cartTotal').textContent = '₹' + state.cart.reduce((s,x)=>s+x.price,0).toLocaleString();
+      document.querySelectorAll('[data-rm]').forEach(btn=>btn.addEventListener('click', (e)=>{
+        const i = +e.currentTarget.dataset.rm; 
+        state.cart.splice(i,1); 
+        localStorage.setItem('cart', JSON.stringify(state.cart)); 
+        updateCartUI();
+        resetAddToCartButtons();
+      }));
+    }
+
+    // Init
+    populateFilters();
+    renderBreeds(BREEDS); // Keep static breeds for breeds section
+    loadGoatsFromAPI(); // Load real goats for marketplace
+    updateCartUI();
+    el('#year').textContent = new Date().getFullYear();
+    el('#waLink').href = 'https://wa.me/' + FARM_WHATSAPP.replace(/[^\d]/g,'');
+
+    const loginForm = document.getElementById('loginForm');
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const formData = new FormData(loginForm);
+
+  const res = await fetch('http://localhost/PrishaAgro/login.php', {
+    method: 'POST',
+    body: formData,
+    credentials: 'include'
+  });
+
+  const data = await res.json();
+
+  if (data.success) {
+    localStorage.setItem('user', JSON.stringify(data.data.user));
+    alert("Login successful");
+
+    if (data.data.user.role === 'admin') {
+      window.location.href = "admin/index.php";
+    } else {
+      window.location.hash = "#home";
+    }
+  } else {
+    alert(data.message);
+  }
+});
+const user = JSON.parse(localStorage.getItem('user'));
+
+if (user) {
+  console.log('Logged in user:', user);
+
+  // Example: change navbar
+  document.querySelector('.brand span').textContent = "Welcome, " + user.name;
+}
+  </script>
+  
+</body>
+</html>
+

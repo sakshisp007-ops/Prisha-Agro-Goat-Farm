@@ -1,0 +1,7 @@
+config.php
+create_admin.php
+temp.php
+test_login.html
+.env
+uploads/*
+!uploads/.gitkeep
